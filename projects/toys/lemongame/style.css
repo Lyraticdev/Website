@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: url("assets/lemon bg.png") center / cover no-repeat;
+    font-family: sans-serif;
+}
+
+button {
+    background-color: rgb(151, 0, 0);
+    border: none;
+}
+
+@media (orientation: portrait) {
+    body {
+        background-position: 90% center;
+    }
+}
+
+.strawberry {
+    position: relative;
+    display: grid;
+    width: min(80vw, 60vh, 480px);
+    width: min(80vw, 60dvh, 480px);
+    border: 0;
+    padding: 0;
+    background: none;
+    pointer-events: none;
+    user-select: none;
+    touch-action: manipulation;
+    animation: float 5s ease-in-out infinite;
+}
+
+.strawberry img,
+.strawberry svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+}
+
+.strawberry img {
+    transition: transform 0.3s ease;
+}
+
+.strawberry path {
+    pointer-events: fill;
+    cursor: pointer;
+}
+
+.strawberry:hover img {
+    transform: translateY(-5px);
+    transition-duration: 0.1s;
+}
+
+.gain {
+    position: absolute;
+    top: 30%;
+    left: 70%;
+    color: white;
+    font: 900 min(8vw, 6dvh, 48px)/1 sans-serif;
+    -webkit-text-stroke: 0.13em #7b181c;
+    paint-order: stroke fill;
+    animation: collect 650ms linear forwards;
+}
+
+.gain.left {
+    left: auto;
+    right: 70%;
+}
+
+.gain::before, .gain::after {
+    content: "✦";
+    position: absolute;
+    color: #ffeb48;
+    font-size: 0.6em;
+}
+
+.gain::before {
+    top: -0.5em;
+    left: -0.55em;
+}
+
+.gain::after {
+    right: -0.7em;
+    bottom: -0.1em;
+}
+
+@keyframes collect {
+    from { transform: scale(0.5); }
+    25% { transform: translateY(-1.25em) scale(1.15); }
+    65% { opacity: 1; }
+    to { transform: translateY(-4.5em); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .strawberry { animation: none; }
+    .strawberry:hover img { transform: none; }
+}
+
+@keyframes float{
+    0%, 100% {
+        translate: 0 0;
+        rotate: -4deg;
+    }
+
+    50% {
+        rotate: 2deg;
+    }
+}
+
+.shop {
+    background-color: gray;
+    width: min(80vw, 60vh, 480px);
+}
+
+.container {
+    display: flex;
+    align-items: center;
+
+}

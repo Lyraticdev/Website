@@ -1,0 +1,77 @@
+:root {
+    color-scheme: dark;
+    --background: #151321;
+    --header: #181523;
+    --text: #fff7fb;
+    --muted: #cec2da;
+    --accent: #ffb3cf;
+    --accent-hover: #ffcee0;
+    --on-accent: #35192e;
+    --lavender: #c5b6ff;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+h1, h2, h3, p, button {
+    margin: 0;
+    text-align: center;
+}
+
+div.parent {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header);
+    padding: 18px clamp(20px, 4vw, 64px);
+    border-bottom: 1px solid #c5b6ff24;
+}
+
+.header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    letter-spacing: -0.035em;
+}
+
+.header svg {
+    color: var(--accent);
+}
+
+a.button {
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 36px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 700 1rem/1.4 system-ui, sans-serif;
+    box-shadow: 0 5px 26px #ff91ba26;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    text-decoration: none;
+
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    background: var(--lavender);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 5px;
+}

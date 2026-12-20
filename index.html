@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lyra</title>
+
+    <link rel="icon" href="/assets/sparkles.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="projects/work.css">
+    <script src="home.js" defer></script>
+    <script src="/components/header.js" defer></script>
+</head>
+<body>
+    <header class="header"></header>
+    <main>
+        <div class="intro">
+            <div class="portrait">
+                <img src="assets/pfp.jpg" alt="Lyra's pfp" width="200" height="200" class="pfp">
+            </div>
+            <p><strong>Lyra</strong> Hii, you're in my little corner of the internet!</p>
+            <a href="#work" class="button">Things I've built</a>
+        </div>
+
+        <section id="work" aria-labelledby="work-title">
+            <h2 id="work-title">Things I've built</h2>
+            <div class="grid">
+                <a class="card projects" href="/projects/stuff/showcase.html">
+                    <span class="symbol" aria-hidden="true">&lt;/&gt;</span>
+                    <h3>Projects</h3>
+                    <p>Applications and useful things.</p>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a class="card toys" href="/projects/toys/showcase.html">
+                    <span class="symbol" aria-hidden="true">
+                        <span class="resting">(^‿^)</span>
+                        <span class="excited">(≧▽≦)</span>
+                    </span>
+                    <h3>Toys</h3>
+                    <p>Experiments, silly ideas and things made for fun.</p>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
