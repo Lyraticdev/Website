@@ -6,7 +6,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 let berryCount = 0
 let bounce
 let heldBy = null
-berryCounter.textContent = berryCount
 
 const squish = "1.12 0.8"
 
@@ -52,9 +51,40 @@ strawberry.addEventListener("blur", () => {
     if (typeof heldBy === "string") release(heldBy)
 })
 
-strawberry.addEventListener("click", () => {
-    berryCount += 1
+const buyBasket = document.querySelector("#buy-basket")
+const buyFarm = document.querySelector("#buy-farm")
+const baskets = document.querySelector("#baskets")
+const farms = document.querySelector("#farms")
+const basketPrice = 10
+const farmPrice = 25
+let basketCount = 0
+let farmCount = 0
+
+buyBasket.querySelector(".price span").textContent = basketPrice
+buyFarm.querySelector(".price span").textContent = farmPrice
+
+function updateBerries(amount) {
+    berryCount += amount
     berryCounter.textContent = berryCount
+    buyBasket.disabled = berryCount < basketPrice
+    buyFarm.disabled = berryCount < farmPrice
+}
 
+strawberry.addEventListener("click", () => updateBerries(1 + basketCount))
 
+buyBasket.addEventListener("click", () => {
+    if (berryCount < basketPrice) return
+    updateBerries(-basketPrice)
+    basketCount += 1
+    baskets.textContent = basketCount
+})
+
+buyFarm.addEventListener("click", () => {
+    if (berryCount < farmPrice) return
+    updateBerries(-farmPrice)
+    farmCount += 1
+    farms.textContent = farmCount
+    if (farmCount === 1) {
+        setInterval(() => updateBerries(farmCount), 1000)
+    }
 })
