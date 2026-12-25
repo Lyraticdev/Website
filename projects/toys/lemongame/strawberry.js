@@ -109,7 +109,7 @@ const maxPicksPerSecond = 24
 const pickIntervalMs = 1000 / maxPicksPerSecond
 
 const game = {
-    version: 2,
+    version: 1,
     datesaved: Date.now(),
     berries: 0n,
     owned: Object.fromEntries([...upgrades, ...upgrade2].map(item => [item.id, 0])),
