@@ -1,0 +1,19 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<style>
+		.s0 { fill: #808080 } 
+		.s1 { fill: #000000 } 
+	</style>
+	<g id="Folder 3">
+		<path id="Layer 2" fill-rule="evenodd" class="s0" d="m609 223v168h-34v-168z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s0" d="m646 382v28h-108v-28z"/>
+	</g>
+	<g id="Folder 2">
+		<path id="Layer 2 copy" fill-rule="evenodd" class="s0" d="m394 223v168h-34v-168z"/>
+		<path id="Shape 2 copy" fill-rule="evenodd" class="s0" d="m431 382v28h-108v-28z"/>
+	</g>
+	<g id="Folder 1">
+		<path id="Layer 2 copy 2" fill-rule="evenodd" class="s0" d="m179 223v168h-34v-168z"/>
+		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s0" d="m216 382v28h-108v-28z"/>
+	</g>
+	<path id="Shape 1" fill-rule="evenodd" class="s1" d="m800 512.66v63.68h-800v-63.68z"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<style>
+		tspan { white-space:pre } 
+		.s0 { fill: #808080 } 
+		.t1 { font-size: 24px;fill: #000000;font-weight: 400;font-family: "DejaVuSans", "DejaVu Sans" } 
+	</style>
+	<path id="Shape 2" fill-rule="evenodd" class="s0" d="m760 485v253h-720v-253z"/>
+	<path id="Shape 3" fill-rule="evenodd" class="s0" d="m202.5 164c58.27 0 105.5 47.23 105.5 105.5v277c0 58.27-47.23 105.5-105.5 105.5-58.27 0-105.5-47.23-105.5-105.5v-277c0-58.27 47.23-105.5 105.5-105.5z"/>
+	<path id="Shape 4" fill-rule="evenodd" class="s0" d="m547.5 62c46.67 0 84.5 37.83 84.5 84.5v448c0 46.67-37.83 84.5-84.5 84.5-46.67 0-84.5-37.83-84.5-84.5v-448c0-46.67 37.83-84.5 84.5-84.5z"/>
+	<text id="SCIENCE!" style="transform: matrix(4.498,0,0,4.498,131.502,654.502)">
+		<tspan x="0" y="0" class="t1">S</tspan><tspan  y="0" class="t1">C</tspan><tspan  y="0" class="t1">I</tspan><tspan  y="0" class="t1">E</tspan><tspan  y="0" class="t1">N</tspan><tspan  y="0" class="t1">C</tspan><tspan  y="0" class="t1">E</tspan><tspan  y="0" class="t1">!</tspan><tspan  y="0" class="t1">
+</tspan>
+	</text>
+</svg>
