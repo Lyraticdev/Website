@@ -11,7 +11,7 @@ const upgrades = [
         note: "The scarecrow has been promoted to middle management. The crows still sit on him."
     },
     {
-        id: "Bee", name: "Robotic Pollination", plural: "bees", basePrice: 1200, perSecond: 60,
+        id: "Bee", name: "Bee", plural: "bees", basePrice: 1200, perSecond: 60,
         requires: { id: "farm", count: 6 }, lore: "The bees no longer require sleep.",
         note: "Bob has been on mute for the entire swarm meeting."
     },
@@ -28,7 +28,7 @@ const upgrades = [
         note: "The top floor berries have started charging the others for sunlight."
     },
     {
-        id: "berrylaboratory", name: "Berry Laboratory", plural: "berry labs", basePrice: 2500000, perSecond: 28000,
+        id: "berrylaboratory", name: "Berry Laboratory", plural: "berry laboratories", basePrice: 2500000, perSecond: 28000,
         requires: { id: "verticalfarm", count: 6 },
         lore: "Scientists have successfully removed the waiting part of growing strawberries.",
         note: "The control group was delicious. We will need another control group."
@@ -48,51 +48,121 @@ const upgrades = [
 
 ]
 
-// clickScalesWith multiplies perClick by the number owned of that producer.
+// Reach the milestone and own one of each producer used by the upgrade.
+// scaling adds "by" per source owned to each click or each target producer.
+// Example: scaling: { target: "farm", source: "Bee", by: 0.5 }
+// Multipliers -> whole percentages applied after boosts (150 means ×1.5).
 const upgrade2 = [
     {
-        id: "sprinkler1", name: "Sprinkler", basePrice: 2500, boost: "farm", boostBy: 3,
+        id: "sprinkler1", name: "Sprinkler", basePrice: 2500, boost: "farm", boostBy: 6,
         icon: "sprinkler1",
-        requires: { id: "farm", count: 10 }, lore: "Turns out watering your own crops helps!"
+        scaling: { target: "basket", source: "farm", by: 0.5 },
+        milestone: 1250, lore: "Turns out watering your own crops helps!"
     },
     {
         id: "widerBasket", name: "Basket²", basePrice: 100, boost: "basket", boostBy: 0.4,
-        requires: { id: "basket", count: 5 },
+        milestone: 50,
         lore: "After extensive research, we've discovered that wider baskets can hold more strawberries."
     },
     {
         id: "clickupgrade", name: "Clicker", basePrice: 400, perClick: 1,
-        requires: { id: "basket", count: 10 },
+        milestone: 200,
         lore: "Technical advances allow double clicks!"
     },
     {
         id: "basketClicker", name: "Helping Handles", basePrice: 1200, icon: "clickupgrade",
-        perClick: 0.2, clickScalesWith: "basket",
-        requires: { id: "basket", count: 15 },
+        scaling: { target: "clicks", source: "basket", by: 0.2 },
+        milestone: 600,
         lore: "Somehow, you've learned to carry all the baskets at once."
     },
     {
         id: "beeUpgrade1", name: "Specialised Pollination", basePrice: 35000, icon: "Bee",
         boosts: { farm: 1, Bee: 8 },
-        requires: [
-            { id: "greenhouse", count: 1 },
-            { id: "Bee", count: 15 }
-        ],
+        scaling: { target: "farm", source: "Bee", by: 0.8 },
+        milestone: 17500,
         lore: "Bees can pollinate other flowers too, you know?"
     },
     {
+        id: "beeUpgrade2", name: "Hive Mind", basePrice: 100000, icon: "hivem",
+        boosts: { Bee: 30 },
+        scaling: { target: "Bee", source: "verticalfarm", by: 15 },
+        milestone: 50000,
+        lore: "Does bob know she's incharge?"
+    },
+    {
         id: "rooftopgardens", name: "Rooftop Gardens", basePrice: 3000000,
-        boosts: { farm: 4, verticalfarm: 8 },
-        requires: [
-            { id: "farm", count: 20 },
-            { id: "verticalfarm", count: 3 }
-        ],
+        multipliers: { farm: 200, verticalfarm: 125 },
+        milestone: 1500000,
         lore: "A farm on a farm."
+    },
+    {
+        id: "greenvert", name: "Vertical Greenhouses", basePrice: 250000,
+        scaling: { target: "greenhouse", source: "verticalfarm", by: 100 },
+        milestone: 125000,
+        lore: "Greenhouses make for great skyscrapers."
+    },
+    {
+        id: "artificialsunlight",
+        name: "Artificial Sunlight",
+        icon: "farm",
+        basePrice: 80000,
+        multipliers: { greenhouse: 150 },
+        milestone: 40000,
+        lore: "The sun has been made redundant."
+    },
+    {
+        id: "pollenexpress",
+        name: "Pollen Express",
+        icon: "Bee",
+        basePrice: 450000,
+        scaling: { target: "Bee", source: "greenhouse", by: 10 },
+        milestone: 225000,
+        lore: "Bob has requested a dedicated railway network."
+    },
+    {
+        id: "peerreview",
+        name: "Peer Review",
+        icon: "Strawberry",
+        basePrice: 8000000,
+        multipliers: { berrylaboratory: 200 },
+        milestone: 4000000,
+        lore: "Scientists confirm that strawberries are indeed strawberries."
+    },
+    {
+        id: "geneticoptimisation",
+        name: "Genetic Optimisation",
+        icon: "geneticimp",
+        basePrice: 18000000,
+        scaling: {
+            target: "verticalfarm",
+            source: "berrylaboratory",
+            by: 400
+        },
+        milestone: 9000000,
+        lore: "The strawberries are beginning to optimise themselves."
+    },
+    {
+        id: "industrialfunding",
+        name: "Industrial Funding",
+        basePrice: 180000000,
+        scaling: {
+            target: "berrylaboratory",
+            source: "factory",
+            by: 4000
+        },
+        milestone: 90000000,
+        lore: "The scientists can finally afford another control group."
     },
 ]
 
 for (const item of upgrade2) {
     item.boosts ??= item.boost ? { [item.boost]: item.boostBy } : {}
+    const producers = new Set([...Object.keys(item.boosts), ...Object.keys(item.multipliers ?? {})])
+    if (item.scaling) {
+        producers.add(item.scaling.source)
+        if (item.scaling.target !== "clicks") producers.add(item.scaling.target)
+    }
+    item.requires = Array.from(producers, id => ({ id, count: 1 }))
 }
 
 const priceGrowthPercent = 15n
@@ -109,15 +179,16 @@ const maxPicksPerSecond = 24
 const pickIntervalMs = 1000 / maxPicksPerSecond
 
 const game = {
-    version: 1,
+    version: "1.1.0",
     datesaved: Date.now(),
     berries: 0n,
+    peakBerries: 0n,
     owned: Object.fromEntries([...upgrades, ...upgrade2].map(item => [item.id, 0])),
     produced: Object.fromEntries(upgrades.map(item => [item.id, 0n])),
     trackedSince: {},
     toJSON() {
         const produced = Object.fromEntries(upgrades.map(({ id }) => [id, this.produced[id].toString()]))
-        return { ...this, berries: this.berries.toString(), produced }
+        return { ...this, berries: this.berries.toString(), peakBerries: this.peakBerries.toString(), produced }
     }
 }
 
@@ -190,6 +261,7 @@ function loadGame() {
 
         game.datesaved = data.datesaved
         game.berries = BigInt(data.berries)
+        game.peakBerries = BigInt(data.peakBerries ?? data.berries)
 
         Object.assign(game.owned, data.owned)
         Object.assign(game.trackedSince, data.trackedSince)
@@ -274,8 +346,10 @@ const upgradeTemplate = document.querySelector("#upgrade")
 
 const buttons = {}
 const prices = {}
+let perSecond = 0n
 
 function isUnlocked(item) {
+    if (item.milestone != null && game.peakBerries < toUnits(item.milestone)) return false
     if (!item.requires) return true
     const requirements = Array.isArray(item.requires) ? item.requires : [item.requires]
     return requirements.every(({ id, count }) => game.owned[id] >= count)
@@ -289,11 +363,22 @@ function price(item) {
     return (numerator + denominator / 2n) / denominator
 }
 
+function scaledBonus({ source, by }) {
+    return toUnits(by) * BigInt(game.owned[source])
+}
+
 function rate(item) {
     let amount = toUnits(item.perSecond)
     for (const upgrade of upgrade2) {
+        if (!game.owned[upgrade.id]) continue
         const bonus = upgrade.boosts[item.id]
-        if (bonus && game.owned[upgrade.id]) amount += toUnits(bonus)
+        if (bonus) amount += toUnits(bonus)
+        if (upgrade.scaling?.target === item.id) amount += scaledBonus(upgrade.scaling)
+    }
+    for (const upgrade of upgrade2) {
+        if (!game.owned[upgrade.id]) continue
+        const percent = upgrade.multipliers?.[item.id]
+        if (percent) amount = amount * BigInt(percent) / 100n
     }
     return amount
 }
@@ -306,21 +391,19 @@ function berriesPerSecond() {
     return upgrades.reduce((total, item) => total + production(item), 0n)
 }
 
-function clickBonus(item) {
-    const count = item.clickScalesWith ? game.owned[item.clickScalesWith] : 1
-    return toUnits(item.perClick) * BigInt(count)
-}
-
 function berriesPerClick() {
     let amount = SCALE
     for (const item of upgrade2) {
-        if (item.perClick && game.owned[item.id]) amount += clickBonus(item)
+        if (!game.owned[item.id]) continue
+        if (item.perClick) amount += toUnits(item.perClick)
+        if (item.scaling?.target === "clicks") amount += scaledBonus(item.scaling)
     }
     return amount
 }
 
 function updateBerries(amount) {
     game.berries = BigInt(game.berries) + BigInt(amount)
+    if (game.berries > game.peakBerries) game.peakBerries = game.berries
     berryCounter.textContent = formatNumber((game.berries / SCALE).toString())
     berryCounter.title = formatUnits(game.berries)
     for (const item of upgrades) {
@@ -329,12 +412,15 @@ function updateBerries(amount) {
     }
     for (const item of upgrade2) {
         const button = buttons[item.id]
-        const available = !button.hidden && game.berries >= toUnits(item.basePrice)
+        const hidden = Boolean(game.owned[item.id]) || !isUnlocked(item)
+        if (button.hidden !== hidden) button.hidden = hidden
+        const available = !button.hidden && game.berries >= prices[item.id]
         if (button.ariaDisabled !== String(!available)) {
             button.ariaDisabled = String(!available)
             if (touchPreview === button) showDetails(button)
         }
     }
+    if (inspected) updateAffordability(inspected)
 }
 
 const sunSpin = document.querySelector(".sunburst").animate([
@@ -575,7 +661,13 @@ function showReport(item) {
         const effects = []
         const bonus = upgrade.boosts[id]
         if (bonus) effects.push(`+${formatUnits(toUnits(bonus) * count)}/s`)
-        if (upgrade.clickScalesWith === id) effects.push(`+${formatUnits(clickBonus(upgrade))}/click`)
+        const { scaling } = upgrade
+        if (scaling?.target === id) effects.push(`+${formatUnits(scaledBonus(scaling) * count)}/s`)
+        if (scaling?.target === "clicks" && scaling.source === id) {
+            effects.push(`+${formatUnits(scaledBonus(scaling))}/click`)
+        }
+        const percent = upgrade.multipliers?.[id]
+        if (percent) effects.push(`×${percent / 100}`)
         if (!effects.length) continue
         const entry = document.createElement("li")
         const effect = document.createElement("strong")
@@ -593,10 +685,37 @@ function showReport(item) {
     report.scrollTop = 0
 }
 
-report.querySelector("button").addEventListener("click", () => report.close())
-report.addEventListener("click", event => {
-    if (event.target === report) report.close()
-})
+const changelogDialog = document.querySelector(".changelog")
+const changelogButton = document.querySelector(".show-changelog")
+changelogButton.textContent = `What's new · v${GAME_VERSION}`
+changelogButton.addEventListener("click", showChangelog)
+
+for (const dialog of [report, changelogDialog]) {
+    dialog.querySelector("button").addEventListener("click", () => dialog.close())
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close()
+    })
+}
+
+function showChangelog() {
+    hideDetails()
+    const body = changelogDialog.querySelector(".report-body")
+    body.replaceChildren()
+    for (const { version, title, changes } of changelog) {
+        const heading = document.createElement("h3")
+        heading.textContent = `v${version} · ${title}`
+        const list = document.createElement("ul")
+        for (const change of changes) {
+            const entry = document.createElement("li")
+            entry.textContent = change
+            list.append(entry)
+        }
+        body.append(heading, list)
+    }
+    changelogDialog.showModal()
+    changelogDialog.scrollTop = 0
+    localStorage.setItem("lastSeenVersion", GAME_VERSION)
+}
 
 function upgradeDetails(item) {
     const title = `${item.name} · ${formatNumber(item.basePrice)} Strawberries`
@@ -609,11 +728,24 @@ function upgradeDetails(item) {
         effects.push(`${boost} SPS`)
         descriptions.push(`${boost} ${amount === 1 ? "strawberry" : "strawberries"} per second.`)
     }
+    for (const [id, percent] of Object.entries(item.multipliers ?? {})) {
+        const producer = upgrades.find(entry => entry.id === id)
+        const name = producer.plural ?? producer.name
+        effects.push(`×${percent / 100} SPS for ${name}`)
+        descriptions.push(`Multiplies production from ${name} by ${percent / 100}.`)
+    }
     if (item.perClick) {
-        let effect = `Increase clicks by ${formatUnits(toUnits(item.perClick))}`
-        if (item.clickScalesWith) {
-            effect += ` per ${item.clickScalesWith.toLowerCase()} (currently +${formatUnits(clickBonus(item))} per click)`
-        }
+        const effect = `Increase clicks by ${formatUnits(toUnits(item.perClick))}`
+        effects.push(effect)
+        descriptions.push(effect)
+    }
+    if (item.scaling) {
+        const { source, target, by } = item.scaling
+        const sourceName = upgrades.find(entry => entry.id === source).name.toLowerCase()
+        const targetName = target === "clicks" ? "click" : upgrades.find(entry => entry.id === target).name.toLowerCase()
+        const unit = target === "clicks" ? "" : " SPS"
+        const current = formatUnits(scaledBonus(item.scaling))
+        const effect = `Each ${targetName} gains ${formatUnits(toUnits(by))}${unit} per ${sourceName} (currently +${current}${unit}).`
         effects.push(effect)
         descriptions.push(effect)
     }
@@ -631,18 +763,16 @@ function renderGame() {
         renderObjects(item)
     }
     for (const item of upgrade2) {
-        const button = buttons[item.id]
-        button.hidden = !isUnlocked(item) || Boolean(game.owned[item.id])
-        if (button.hidden) continue
+        if (game.owned[item.id]) continue
         const { title, description } = upgradeDetails(item)
-        button.setAttribute("aria-label", `${title}. ${description}`)
+        buttons[item.id].setAttribute("aria-label", `${title}. ${description}`)
     }
-    const perSecond = berriesPerSecond()
+    perSecond = berriesPerSecond()
     document.querySelector(".persec").textContent = `${formatUnits(perSecond)} Strawberries per second`
     inventory.hidden = !owned.childElementCount
+    updateBerries(0n)
     if (inspected?.hidden) hideDetails()
     else if (inspected) showDetails(inspected)
-    updateBerries(0n)
     if (!harvestTimer && perSecond) {
         harvestTimer = setInterval(harvest, 1000 / Number(ticksPerSecond))
     }
@@ -651,7 +781,7 @@ function renderGame() {
 function buyUpgrade(item) {
     const oneTime = upgrade2.includes(item)
     if (oneTime && game.owned[item.id]) return
-    const cost = oneTime ? toUnits(item.basePrice) : prices[item.id]
+    const cost = prices[item.id]
     if (!isUnlocked(item) || game.berries < cost) return
     game.berries = BigInt(game.berries) - cost
     game.owned[item.id] += 1
@@ -670,7 +800,8 @@ for (const item of upgrades) {
 }
 
 let touchPreview = null
-for (const item of upgrade2) {
+for (const item of [...upgrade2].sort((a, b) => a.milestone - b.milestone)) {
+    prices[item.id] = toUnits(item.basePrice)
     const button = document.createElement("button")
     button.type = "button"
     button.className = "tile"
@@ -682,7 +813,7 @@ for (const item of upgrade2) {
     button.append(icon)
     buttons[item.id] = button
     button.addEventListener("click", event => {
-        // A first tap provides the same preview as hovering with a mouse.
+        // A first tap provides the same preview as hovering with mouse.
         if (event.pointerType === "touch" && touchPreview !== button) {
             touchPreview = button
             showDetails(button)
@@ -694,8 +825,26 @@ for (const item of upgrade2) {
 }
 
 const tooltip = document.querySelector(".tooltip")
+const affordability = tooltip.querySelector(".affordability")
 let inspected = null
 let namePosition = null
+
+function updateAffordability(target) {
+    const remaining = prices[target.dataset.upgrade] - game.berries
+    let text = ""
+    if (remaining <= 0n) {
+        text = "Affordable now"
+    } else if (perSecond > 0n) {
+        // Round up so the timer never shows 0s before the player can buy.
+        const seconds = (remaining + perSecond - 1n) / perSecond
+        const parts = []
+        if (seconds >= 3600n) parts.push(`${seconds / 3600n}h`)
+        if (seconds >= 60n) parts.push(`${seconds / 60n % 60n}m`)
+        parts.push(`${seconds % 60n}s`)
+        text = `Affordable in: ${parts.join(" ")}`
+    }
+    if (affordability.textContent !== text) affordability.textContent = text
+}
 
 function hideDetails() {
     touchPreview = null
@@ -714,6 +863,7 @@ function showDetails(target) {
     tooltip.querySelector("strong").textContent = upgrade?.title ?? `${item.name} · ${game.owned[item.id]} owned`
     tooltip.querySelector(".effect").textContent = upgrade?.effect ?? ""
     tooltip.querySelector(".lore").textContent = item.lore ?? ""
+    updateAffordability(target)
     tooltip.querySelector(".hint").textContent =
         touchPreview === target && target.ariaDisabled === "false" ? "Tap again to buy." : ""
     tooltip.hidden = false
@@ -823,3 +973,4 @@ for (const panel of [document.querySelector(".store-items"), owned]) {
 }
 
 renderGame()
+if (localStorage.getItem("lastSeenVersion") !== GAME_VERSION) showChangelog()

@@ -207,6 +207,10 @@ h1 {
 /* Keep the producer buttons in place even when no upgrades are visible. */
 .tiles {
     --tile-size: clamp(44px, var(--panel-width) / 6, 68px);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff6d8;
     display: grid;
     grid-template-rows: var(--tile-size);
     grid-auto-flow: column;
@@ -420,9 +424,14 @@ summary:focus-visible {
     border-top: 1px solid #755439;
 }
 
-.tooltip .hint {
+.tooltip .affordability, .tooltip .hint {
     margin-top: 10px;
     font-weight: 600;
+}
+
+.tooltip .affordability {
+    color: #ffdb6e;
+    font-variant-numeric: tabular-nums;
 }
 
 .tooltip.bee-name {
@@ -520,7 +529,23 @@ summary:focus-visible {
     width: 100%;
 }
 
-.report {
+.show-changelog {
+    display: block;
+    margin: 8px auto;
+    padding: 10px;
+    background: none;
+    border: 0;
+    color: #326932;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.show-changelog:hover {
+    text-decoration: underline;
+}
+
+.report, .changelog {
     box-sizing: border-box;
     width: min(380px, 100% - 24px);
     max-height: calc(100dvh - 24px);
@@ -534,7 +559,7 @@ summary:focus-visible {
     overscroll-behavior: contain;
 }
 
-.report::backdrop {
+.report::backdrop, .changelog::backdrop {
     background: #29180e85;
 }
 
@@ -558,7 +583,7 @@ summary:focus-visible {
     border-radius: 10px;
 }
 
-.report h2 {
+.report-heading h2 {
     margin: 0;
     font-size: 1.2rem;
     line-height: 1.2;
@@ -570,7 +595,7 @@ summary:focus-visible {
     color: #fff1b9;
 }
 
-.report button {
+.report-heading button {
     flex: none;
     margin-left: auto;
     width: 40px;
@@ -583,7 +608,7 @@ summary:focus-visible {
     cursor: pointer;
 }
 
-.report button:hover {
+.report-heading button:hover {
     background: #ffdb6e;
 }
 
@@ -591,6 +616,27 @@ summary:focus-visible {
     padding: 16px min(5vw, 20px);
     font-size: 0.9rem;
     overflow-wrap: anywhere;
+}
+
+.changelog h3 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+}
+
+.changelog ul {
+    margin: 0;
+    padding-left: 1.25em;
+    line-height: 1.6;
+}
+
+.changelog li::marker {
+    color: #397638;
+}
+
+.changelog ul + h3 {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px dashed #e5d8b3;
 }
 
 .harvest {

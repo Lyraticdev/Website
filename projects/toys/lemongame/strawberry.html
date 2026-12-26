@@ -6,6 +6,7 @@
     <title>Strawberry!</title>
     <link rel="stylesheet" href="style.css">
 
+    <script src="changelog.js" defer></script>
     <script src="strawberry.js" defer></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
         <div class="store-items" tabindex="0" role="region" aria-labelledby="store-title">
             <div class="tiles" role="group" aria-label="Upgrades"></div>
             <div class="shop" role="group" aria-label="Producers"></div>
+            <button type="button" class="show-changelog" aria-haspopup="dialog">What's new</button>
         </div>
     </details>
 
@@ -47,6 +49,15 @@
             <span class="row-label"><span class="name"></span><span class="quantity"></span></span>
         </button>
     </template>
+
+    <dialog class="changelog" aria-labelledby="changelog-title">
+        <div class="report-heading">
+            <img src="assets/Strawberry.svg" alt="">
+            <h2 id="changelog-title">Strawberry Monopoly</h2>
+            <button type="button" aria-label="Close changelog" autofocus>×</button>
+        </div>
+        <div class="report-body"></div>
+    </dialog>
 
     <dialog class="report" aria-labelledby="report-title">
         <div class="report-heading">
@@ -86,6 +97,7 @@
         <strong></strong>
         <p class="effect"></p>
         <p class="lore"></p>
+        <p class="affordability"></p>
         <p class="hint"></p>
     </div>
 

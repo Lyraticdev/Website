@@ -1,0 +1,33 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<defs>
+		<image width="800" height="800" id="img1" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDgwMCA4MDAiIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIj4KCTxkZWZzPgoJCTxjbGlwUGF0aCBjbGlwUGF0aFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImNwMSI+CgkJCTxwYXRoIGQ9Im01OTUuNDQgNDk4LjIzYy00OS4zMSAwLTg5LjE4LTM5Ljg2LTg5LjE4LTg5LjE3IDAtNDkuMzEgMzkuODctODkuMTcgODkuMTgtODkuMTcgNDkuMzEgMCA4OS4xNyAzOS44NiA4OS4xNyA4OS4xNyAwIDQ5LjMxLTM5Ljg2IDg5LjE3LTg5LjE3IDg5LjE3eiIvPgoJCTwvY2xpcFBhdGg+Cgk8L2RlZnM+Cgk8c3R5bGU+CgkJLnMwIHsgZmlsbDogIzAwMDAwMCB9IAoJCS5zMSB7IGZpbGw6ICNmZmZmMDAgfSAKCQkuczIgeyBmaWxsOiAjYTFhMWExIH0gCgkJLnMzIHsgZmlsbDogI2ZmMDAwMCB9IAoJPC9zdHlsZT4KCTxnIGlkPSJGb2xkZXIgMSI+CgkJPHBhdGggaWQ9IlNoYXBlIDUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xhc3M9InMwIiBkPSJtMTcyLjY4IDQxMi45NmwtNjYuMjYtMTYuNjYgNjguMjUtMy4yN3oiLz4KCQk8cGF0aCBpZD0iTGF5ZXIgMiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGFzcz0iczEiIGQ9Im0zMzkuNjUgNTM0LjIyYy05OS4wNiAwLTE3OS4xMy02MC44NC0xNzkuMTMtMTM2LjExIDAtNzUuMjcgODAuMDctMTM2LjExIDE3OS4xMy0xMzYuMTEgOTkuMDYgMCAxNzkuMTMgNjAuODQgMTc5LjEzIDEzNi4xMSAwIDc1LjI3LTgwLjA3IDEzNi4xMS0xNzkuMTMgMTM2LjExeiIvPgoJCTxwYXRoIGlkPSJMYXllciAzIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsYXNzPSJzMCIgZD0ibTIwMC40MSAzMTMuNDNsNy44MiAwLjA4LTEuNTYgMTY4Ljk2LTcuODItMC4wN3oiLz4KCQk8cGF0aCBpZD0iU2hhcGUgMSIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGFzcz0iczAiIGQ9Im0yNjYuMTIgMjc3LjMxbDcuODIgMC4zNi0xMC45NSAyMzcuOC03LjgyLTAuMzZ6Ii8+CgkJPHBhdGggaWQ9IlNoYXBlIDIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xhc3M9InMwIiBkPSJtMzI3LjE0IDI3NC41OWw3LjgxLTAuNDYgMTUuNjQgMjY0LjM5LTcuODEgMC40NnoiLz4KCQk8cGF0aCBpZD0iU2hhcGUgMyIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGFzcz0iczAiIGQ9Im00MTYuMzEgMjg2LjhsNy44MiAwLjE1LTQuNjkgMjM3LjgtNy44Mi0wLjE1eiIvPgoJCTxwYXRoIGlkPSJTaGFwZSA0IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsYXNzPSJzMCIgZD0ibTQ3NC4xOSAzMjkuMTJoNy44M3YxNTEuNzVoLTcuODN6Ii8+CgkJPGcgY2xpcC1wYXRoPSJ1cmwoI2NwMSkiPgoJCQk8cGF0aCBpZD0iU2hhcGUgNiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGFzcz0iczEiIGQ9Im01OTUuNDQgNDk4LjIzYy00OS4zMSAwLTg5LjE4LTM5Ljg2LTg5LjE4LTg5LjE3IDAtNDkuMzEgMzkuODctODkuMTcgODkuMTgtODkuMTcgNDkuMzEgMCA4OS4xNyAzOS44NiA4OS4xNyA4OS4xNyAwIDQ5LjMxLTM5Ljg2IDg5LjE3LTg5LjE3IDg5LjE3eiIvPgoJCQk8cGF0aCBpZD0iU2hhcGUgOCIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGFzcz0iczIiIGQ9Im02OTQgMzE5Ljg5djEwNC4zMWgtMTE0LjQ5di0xMDQuMzF6Ii8+CgkJPC9nPgoJCTxwYXRoIGlkPSJTaGFwZSA3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsYXNzPSJzMyIgZD0ibTYzMi4yIDM5OC4xMWMtMy44OSAwLTcuMDQtMy4xNS03LjA0LTcuMDQgMC0zLjkgMy4xNS03LjA0IDcuMDQtNy4wNCAzLjkgMCA3LjA0IDMuMTQgNy4wNCA3LjA0IDAgMy44OS0zLjE0IDcuMDQtNy4wNCA3LjA0eiIvPgoJPC9nPgo8L3N2Zz4="/>
+	</defs>
+	<style>
+		.s0 { fill: #808080 } 
+	</style>
+	<path id="Shape 1" fill-rule="evenodd" class="s0" d="m180.73 201.89l4.54-2.08 172.5 375-4.54 2.08z"/>
+	<path id="Shape 2" fill-rule="evenodd" class="s0" d="m381.5 214.34l5 0.02-1.5 352.5-5-0.02z"/>
+	<path id="Shape 3" fill-rule="evenodd" class="s0" d="m612.84 217.6l4.32 2.5-215 372-4.32-2.5z"/>
+	<path id="Shape 4" fill-rule="evenodd" class="s0" d="m410 310.23l5 0.24-12.5 258-5-0.24z"/>
+	<path id="Shape 5" fill-rule="evenodd" class="s0" d="m363.5 418.35h5v132h-5z"/>
+	<path id="Shape 6" fill-rule="evenodd" class="s0" d="m612.99 320.86l4.02 2.98-190.5 256.5-4.02-2.98z"/>
+	<path id="Shape 7" fill-rule="evenodd" class="s0" d="m167.3 298.03l4.4-2.36 148.5 276-4.4 2.36z"/>
+	<path id="Shape 8" fill-rule="evenodd" class="s0" d="m177.9 410.7l4.2-2.7 133.5 207-4.2 2.7z"/>
+	<path id="Shape 9" fill-rule="evenodd" class="s0" d="m617.57 428.76l3.86 3.18-130.5 159-3.86-3.18z"/>
+	<use id="Bee copy" href="#img1" transform="matrix(.475,0,0,.475,212,400)"/>
+	<g id="Folder 3">
+		<use id="Bee" href="#img1" transform="matrix(.219,0,0,.219,313,324)"/>
+		<use id="Bee copy 2" href="#img1" transform="matrix(.219,0,0,.219,87,321)"/>
+		<use id="Bee copy 3" href="#img1" transform="matrix(.219,0,0,.219,539,333)"/>
+	</g>
+	<g id="Folder 2">
+		<use id="Bee copy 4" href="#img1" transform="matrix(.219,0,0,.219,313,214)"/>
+		<use id="Bee copy 5" href="#img1" transform="matrix(.219,0,0,.219,87,211)"/>
+		<use id="Bee copy 6" href="#img1" transform="matrix(.219,0,0,.219,539,223)"/>
+	</g>
+	<g id="Folder 1">
+		<use id="Bee copy 7" href="#img1" transform="matrix(.219,0,0,.219,313,104)"/>
+		<use id="Bee copy 8" href="#img1" transform="matrix(.219,0,0,.219,87,101)"/>
+		<use id="Bee copy 9" href="#img1" transform="matrix(.219,0,0,.219,539,113)"/>
+	</g>
+</svg>
